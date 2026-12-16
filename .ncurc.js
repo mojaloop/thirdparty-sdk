@@ -49,6 +49,9 @@ module.exports = {
     'json-canonicalize',
     'lint-staged',
     'npm-check-updates',
-    'release-please'
+    'release-please',
+    // audit-ci 8.0.0 (2026-12-16) makes the CLI config-file only and removes the other flags, but CI runs
+    // `npm run audit:check -- -o json`. Hold at 7.x until that call moves the output setting into audit-ci.jsonc.
+    'audit-ci'
   ]
 }

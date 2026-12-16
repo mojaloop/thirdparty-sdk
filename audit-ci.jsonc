@@ -3,61 +3,33 @@
     // audit-ci supports reading JSON, JSONC, and JSON5 config files.
     // Only use one of ["low": true, "moderate": true, "high": true, "critical": true]
     "moderate": true,
+    // Reviewed 2026-12-15. Every entry below has no patched release in the major its consumer asks for;
+    // everything that did have one is fixed through package.json overrides instead.
     "allowlist": [
-        "GHSA-3g3m-2fjr-6pw4",
-        "GHSA-g3hv-75wg-m249",
-        "GHSA-2883-xcg3-v3hh",
-        "GHSA-2g4f-4pwh-qvx6",
-        "GHSA-35jp-ww65-95wh",
-        "GHSA-3g43-6gmg-66jw",
-        "GHSA-3p68-rc4w-qgx5",
-        "GHSA-3w6x-2g7m-8v23",
-        "GHSA-42h9-826w-cgv3",
-        "GHSA-43fc-jf86-j433",
-        "GHSA-445q-vr5w-6q77",
-        "GHSA-44fc-8fm5-q62h",
-        "GHSA-4hjh-wcwx-xvwj",
-        "GHSA-5c9x-8gcm-mpgx",
-        "GHSA-62hf-57xw-28j9",
-        "GHSA-6chq-wfr3-2hj9",
-        "GHSA-777c-7fjr-54vf",
-        "GHSA-7q8q-rj6j-mhjq",
-        "GHSA-869p-cjfg-cm3x",
-        "GHSA-898c-q2cr-xwhg",
-        "GHSA-9fr6-4gfg-395g",
-        "GHSA-fvcv-3m26-pcqx",
-        "GHSA-hf2r-9gf9-rwch",
-        "GHSA-hfxv-24rg-xrqf",
-        "GHSA-j5f8-grm9-p9fc",
-        "GHSA-j8rh-479h-cp32",
-        "GHSA-jqh4-m9w3-8hp9",
-        "GHSA-jr5f-v2jv-69x6",
-        "GHSA-m7pr-hjqh-92cm",
-        "GHSA-mmx7-hfxf-jppx",
-        "GHSA-p92q-9vqr-4j8v",
-        "GHSA-pf86-5x62-jrwf",
-        "GHSA-pmv8-rq9r-6j72",
-        "GHSA-pmwg-cvhr-8vh7",
-        "GHSA-q2hr-2g5m-vwhr",
-        "GHSA-q8qp-cvcw-x6jj",
-        "GHSA-qhr7-859c-m2p7",
-        "GHSA-qxc2-j82w-r537",
-        "GHSA-r5fr-rjxr-66jc",
-        "GHSA-vf2m-468p-8v99",
-        "GHSA-vh66-26gq-q6x8",
+        // uuid < 14.0.0, fixed only in uuid 14 (GHSA-w5hq-g745-h8pq). Copies:
+        // - uuid 8.3.2 (production) via @mojaloop/sdk-scheme-adapter 18.0.2 > uuidv4 6.2.13, which pins exactly 8.3.2.
+        //   This repo's own code uses uuid 11. Clears when sdk-scheme-adapter is updated (the same dependency that blocks
+        //   the legacy grpc chain).
+        // - uuid 8.3.2 via jest-junit 16, uuid 9.0.1 via @cucumber/messages 24, uuid 10.0.0 via jest-cucumber 4.5 (dev only).
         "GHSA-w5hq-g745-h8pq",
-        "GHSA-w9j2-pvgh-6h63",
-        "GHSA-xx6v-rp6x-q39c",
-        "GHSA-xxjr-mmjv-4gpg",
-        // Added 2026-12-15. All dev/build-only, and no patched release exists in the major their consumer asks for:
-        // - GHSA-c859-jr93-m5j4 (minimatch >=7.4.0 <=11.0.7, fixed in 11.0.8): minimatch 9.0.9, the last 9.x, via glob 10.5.0 under jest-cucumber 4.5.0.
+        // glob <= 14.0.5 (GHSA-c6wh-w8c3-cv3g, fixed in 14.0.6) and glob >= 9.0.0 < 13.0.7 (GHSA-3g3m-2fjr-6pw4, fixed in 13.0.7);
+        // neither has a fix in glob 7.x or 10.x.
+        // Dev only: glob 7.2.3 via jest 29 and @redocly/cli 1.x (release-please's code-suggester too), glob 10.5.0 (the
+        // newest 10.x) via jest-cucumber 4.5.
+        "GHSA-c6wh-w8c3-cv3g",
+        "GHSA-3g3m-2fjr-6pw4",
+        // minimatch >= 7.4.0 <= 11.0.7 (GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249), fixed only in minimatch 11.
+        // Dev only: minimatch 9.0.9 (the newest 9.x) via glob 10.5.0 under jest-cucumber 4.5.
         "GHSA-c859-jr93-m5j4",
-        // - GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff (css-what <8.1.0, fixed in 8.1.0): css-what 6.1.0
-        //   via release-please 16.18.0 > node-html-parser 6 > css-select 5, which asks for css-what ^6.1.0.
+        "GHSA-g3hv-75wg-m249",
+        // css-what < 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), fixed only in css-what 8.1.0.
+        // Dev only: css-what 6.1.0 via release-please 16 > node-html-parser 6 > css-select 5, which asks for ^6.1.0.
         "GHSA-4x64-245j-54h4",
         "GHSA-2xp8-p559-r942",
         "GHSA-9j36-46c5-8qff",
-        // - GHSA-c6wh-w8c3-cv3g (glob <=14.0.5, fixed in 14.0.6): glob 7.2.3 via jest 29 and @redocly/cli 1.x, and glob 10.5.0 via jest-cucumber 4.5.0.
-        "GHSA-c6wh-w8c3-cv3g"
+        // @faker-js/faker <= 10.4.0 (GHSA-qxc2-j82w-r537), fixed in 10.5.0; no 7.x fix.
+        // Dev only: @faker-js/faker 7.6.0, pinned exactly by @redocly/respect-core 1.34 (under @redocly/cli 1.x, whose
+        // 2.x major is held in .ncurc.js).
+        "GHSA-qxc2-j82w-r537"
     ]
-  }
+}
