@@ -44,12 +44,10 @@ module.exports = {
     // Tooling majors to evaluate one at a time in the follow-up upgrade PR.
     '@commitlint/cli',
     '@commitlint/config-conventional',
-    '@redocly/cli',
     '@types/hapi__inert',
     'json-canonicalize',
     'lint-staged',
     'npm-check-updates',
-    'release-please',
     // audit-ci 8.0.0 (2026-12-16) makes the CLI config-file only and removes the other flags, but CI runs
     // `npm run audit:check -- -o json`. Hold at 7.x until that call moves the output setting into audit-ci.jsonc.
     'audit-ci'

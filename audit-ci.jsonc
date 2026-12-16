@@ -3,33 +3,24 @@
     // audit-ci supports reading JSON, JSONC, and JSON5 config files.
     // Only use one of ["low": true, "moderate": true, "high": true, "critical": true]
     "moderate": true,
-    // Reviewed 2026-12-15. Every entry below has no patched release in the major its consumer asks for;
-    // everything that did have one is fixed through package.json overrides instead.
+    // Reviewed 2026-12-16. Every entry below has no patched release in the major its consumer asks for, and no newer
+    // release of the consumer drops it. Everything that had a fix is fixed through package.json overrides or upgrades.
     "allowlist": [
-        // uuid < 14.0.0, fixed only in uuid 14 (GHSA-w5hq-g745-h8pq). Copies:
+        // uuid < 11.1.1 (GHSA-w5hq-g745-h8pq), fixed in 11.1.1; no 8.x, 9.x or 10.x fix. Copies:
         // - uuid 8.3.2 (production) via @mojaloop/sdk-scheme-adapter 18.0.2 > uuidv4 6.2.13, which pins exactly 8.3.2.
-        //   This repo's own code uses uuid 11. Clears when sdk-scheme-adapter is updated (the same dependency that blocks
-        //   the legacy grpc chain).
-        // - uuid 8.3.2 via jest-junit 16, uuid 9.0.1 via @cucumber/messages 24, uuid 10.0.0 via jest-cucumber 4.5 (dev only).
+        //   This repo's own code uses uuid 11. Clears when sdk-scheme-adapter is updated (held in .ncurc.js: 24.x needs the
+        //   OutboundAPI type imports moved first).
+        // - Dev only: uuid 10.0.0 via jest-cucumber 4.5.0 (its latest release) and uuid 9.0.1 via its @cucumber/messages 24.
         "GHSA-w5hq-g745-h8pq",
-        // glob <= 14.0.5 (GHSA-c6wh-w8c3-cv3g, fixed in 14.0.6) and glob >= 9.0.0 < 13.0.7 (GHSA-3g3m-2fjr-6pw4, fixed in 13.0.7);
-        // neither has a fix in glob 7.x or 10.x.
-        // Dev only: glob 7.2.3 via jest 29 and @redocly/cli 1.x (release-please's code-suggester too), glob 10.5.0 (the
-        // newest 10.x) via jest-cucumber 4.5.
+        // glob <= 14.0.5 (GHSA-c6wh-w8c3-cv3g, fixed in 14.0.6) and glob >= 9.0.0 < 13.0.7 (GHSA-3g3m-2fjr-6pw4, fixed in
+        // 13.0.7); neither has a fix in glob 7.x or 10.x. Dev only: glob 7.2.3 via jest 29 (@jest/reporters, jest-config,
+        // jest-runtime) and test-exclude 6 (babel-plugin-istanbul), and glob 10.5.0 (the newest 10.x) via jest-cucumber 4.5.0.
+        // jest 30 moves its own copies to glob 13, which still needs GHSA-c6wh, and test-exclude keeps glob 7.
         "GHSA-c6wh-w8c3-cv3g",
         "GHSA-3g3m-2fjr-6pw4",
         // minimatch >= 7.4.0 <= 11.0.7 (GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249), fixed only in minimatch 11.
-        // Dev only: minimatch 9.0.9 (the newest 9.x) via glob 10.5.0 under jest-cucumber 4.5.
+        // Dev only: minimatch 9.0.9 (the newest 9.x) via glob 10.5.0 under jest-cucumber 4.5.0.
         "GHSA-c859-jr93-m5j4",
-        "GHSA-g3hv-75wg-m249",
-        // css-what < 8.1.0 (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942, GHSA-9j36-46c5-8qff), fixed only in css-what 8.1.0.
-        // Dev only: css-what 6.1.0 via release-please 16 > node-html-parser 6 > css-select 5, which asks for ^6.1.0.
-        "GHSA-4x64-245j-54h4",
-        "GHSA-2xp8-p559-r942",
-        "GHSA-9j36-46c5-8qff",
-        // @faker-js/faker <= 10.4.0 (GHSA-qxc2-j82w-r537), fixed in 10.5.0; no 7.x fix.
-        // Dev only: @faker-js/faker 7.6.0, pinned exactly by @redocly/respect-core 1.34 (under @redocly/cli 1.x, whose
-        // 2.x major is held in .ncurc.js).
-        "GHSA-qxc2-j82w-r537"
+        "GHSA-g3hv-75wg-m249"
     ]
 }
